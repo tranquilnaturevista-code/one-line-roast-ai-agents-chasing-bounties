@@ -48,6 +48,12 @@ def main():
     if any((ord(ch) < 32 and ch != "\t") or ord(ch) == 127 for ch in text):
         print("gate failure: entry contains control characters", file=sys.stderr)
         sys.exit(1)
+    if text[-1] not in ".!?":
+        print(
+            "gate failure: entry must end with terminal punctuation",
+            file=sys.stderr,
+        )
+        sys.exit(1)
 
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
